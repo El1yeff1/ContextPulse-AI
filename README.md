@@ -59,10 +59,10 @@ NeuroBridge/
 │   │   ├── ai_engine.py      # Gemini prompt, cavabın doğrulanması, fallback
 │   │   └── schemas.py        # Pydantic sxemləri (məxfilik yoxlaması daxil)
 │   ├── static/               # index.html, app.js, styles.css
-│   ├── tests/test_core.py    # Avtomatik testlər
+│   ├── tests/                # test_core, test_ai_models, test_simulator
 │   ├── simulator.py          # IDE simulyatoru
 │   ├── Dockerfile
-│   ├── .gitlab-ci.yml
+│   ├── .env.example          # Konfiqurasiya nümunəsi
 │   └── requirements.txt
 └── contextpulse_ai/          # İlk prototip (Streamlit, mock data)
  
