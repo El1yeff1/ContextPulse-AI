@@ -16,3 +16,9 @@ def test_english_fallback_mentions_key_facts():
     assert "`processRefund`" in text
     assert "`TS2345`" in text
     assert "PR #412" in text
+
+
+def test_validate_rejects_wrong_pr_number():
+    ok, why = ai_engine.validate("PR #999 has comments.", BASE_EVENT)
+    assert not ok
+    assert "PR" in why
