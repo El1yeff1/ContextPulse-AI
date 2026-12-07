@@ -16,3 +16,7 @@ def test_reset_demo_restores_seed_counts():
     counts, total = core.counts()
     assert counts == core.SEED_COUNTS
     assert total == sum(core.SEED_COUNTS.values())
+
+
+def test_latest_event_unknown_developer_is_none():
+    assert core.latest_event("nobody_here") is None
