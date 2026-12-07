@@ -20,3 +20,9 @@ def test_reset_demo_restores_seed_counts():
 
 def test_latest_event_unknown_developer_is_none():
     assert core.latest_event("nobody_here") is None
+
+
+def test_latest_event_returns_most_recent():
+    newer = dict(core.BASE_EVENT, event_id="evt_newer")
+    core.add_event(newer)
+    assert core.latest_event(core.BASE_EVENT["developer_ref"])["event_id"] == "evt_newer"
