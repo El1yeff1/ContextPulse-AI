@@ -22,3 +22,8 @@ def test_validate_rejects_wrong_pr_number():
     ok, why = ai_engine.validate("PR #999 has comments.", BASE_EVENT)
     assert not ok
     assert "PR" in why
+
+
+def test_validate_rejects_wrong_error_code():
+    ok, _ = ai_engine.validate("Error TS9999 is open.", BASE_EVENT)
+    assert not ok
