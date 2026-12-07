@@ -35,3 +35,8 @@ def test_generate_reminder_without_key_uses_fallback(monkeypatch):
     assert res["source"] == "fallback"
     assert res["code"] == "no_key"
     assert res["validated"] is True
+
+
+def test_validate_rejects_overlong_text():
+    ok, _ = ai_engine.validate("a" * 701, BASE_EVENT)
+    assert not ok
