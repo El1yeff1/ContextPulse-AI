@@ -9,3 +9,10 @@ def test_build_prompt_excludes_privacy_and_source_fields():
     assert "screen_capture" not in prompt
     assert "vscode-extension" not in prompt
     assert "processRefund" in prompt
+
+
+def test_english_fallback_mentions_key_facts():
+    text = ai_engine.fallback_text(BASE_EVENT, "en")
+    assert "`processRefund`" in text
+    assert "`TS2345`" in text
+    assert "PR #412" in text
