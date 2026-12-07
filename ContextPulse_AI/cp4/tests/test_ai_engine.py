@@ -27,3 +27,11 @@ def test_validate_rejects_wrong_pr_number():
 def test_validate_rejects_wrong_error_code():
     ok, _ = ai_engine.validate("Error TS9999 is open.", BASE_EVENT)
     assert not ok
+
+
+def test_generate_reminder_without_key_uses_fallback(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    res = ai_engine.generate_reminder(copy.deepcopy(BASE_EVENT), "az")
+    assert res["source"] == "fallback"
+    assert res["code"] == "no_key"
+    assert res["validated"] is True
