@@ -92,3 +92,4 @@ class SurveyIn(Strict):
 class ReminderIn(Strict):
     developer_ref: str = Field(min_length=3, max_length=64)
     lang: Literal["az", "en"] = "az"
+
