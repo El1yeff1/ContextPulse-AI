@@ -1,0 +1,8 @@
+.env
+*.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+contextpulse_ai/
+list_models.py
